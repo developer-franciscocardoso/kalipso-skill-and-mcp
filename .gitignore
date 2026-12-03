@@ -1,0 +1,8 @@
+**/.venv/
+**/__pycache__/
+*.py[cod]
+.kalipso-mcp/
+tools/android-lab/
+.env
+*.keystore
+*.jks

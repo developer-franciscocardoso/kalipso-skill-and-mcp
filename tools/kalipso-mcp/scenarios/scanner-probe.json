@@ -1,0 +1,98 @@
+{
+  "name": "scanner delivery and exact CSV self-test",
+  "package": "com.gestisoft.kalipso.scannerprobe",
+  "steps": [
+    {
+      "action": "launch",
+      "component": "com.gestisoft.kalipso.scannerprobe/.MainActivity"
+    },
+    {
+      "action": "dismiss_keyboard"
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "text": "CLEAR TEST RECORDS"
+      }
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "content-desc": "Barcode"
+      }
+    },
+    {
+      "action": "scan",
+      "value": "0001234567890"
+    },
+    {
+      "action": "assert",
+      "selector": {
+        "text": "Received: 0001234567890"
+      }
+    },
+    {
+      "action": "dismiss_keyboard"
+    },
+    {
+      "action": "scan",
+      "mode": "broadcast",
+      "value": "0009876543210",
+      "broadcast_action": "com.gestisoft.kalipso.scannerprobe.SCAN",
+      "data_key": "com.symbol.datawedge.data_string",
+      "extras": {
+        "com.symbol.datawedge.source": "scanner",
+        "com.symbol.datawedge.label_type": "LABEL-TYPE-EAN13"
+      }
+    },
+    {
+      "action": "assert",
+      "selector": {
+        "text": "Received: 0009876543210"
+      }
+    },
+    {
+      "action": "scan",
+      "mode": "broadcast",
+      "value": "PM-TEST-001",
+      "broadcast_action": "com.gestisoft.kalipso.scannerprobe.SCAN",
+      "data_key": "data"
+    },
+    {
+      "action": "assert",
+      "selector": {
+        "text": "Received: PM-TEST-001"
+      }
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "text": "EXPORT"
+      }
+    },
+    {
+      "action": "assert",
+      "selector": {
+        "text": "Exported"
+      }
+    },
+    {
+      "action": "assert_export",
+      "remote_path": "/sdcard/Android/data/com.gestisoft.kalipso.scannerprobe/files/scans.csv",
+      "expected_rows": [
+        [
+          "0001234567890",
+          "1"
+        ],
+        [
+          "0009876543210",
+          "1"
+        ],
+        [
+          "PM-TEST-001",
+          "1"
+        ]
+      ]
+    }
+  ]
+}

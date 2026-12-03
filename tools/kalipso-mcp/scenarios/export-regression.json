@@ -1,0 +1,32 @@
+{
+  "name": "export must not raise SQL errors - 720x1440",
+  "package": "gestisoft.Gestisoft.GestiKalipsoPDT",
+  "steps": [
+    {
+      "action": "assert",
+      "selector": {
+        "text": "Linhas Doc."
+      }
+    },
+    {
+      "action": "assert",
+      "selector": {
+        "text": "Total registos: 2"
+      }
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "class": "android.view.ViewGroup",
+        "bounds": "[540,64][600,130]"
+      }
+    },
+    {
+      "action": "assert_absent",
+      "selector": {
+        "text": "Error"
+      },
+      "timeout": 3
+    }
+  ]
+}

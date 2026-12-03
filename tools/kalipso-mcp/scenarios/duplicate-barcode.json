@@ -1,0 +1,90 @@
+{
+  "name": "duplicate barcode entry - 720x1440",
+  "package": "gestisoft.Gestisoft.GestiKalipsoPDT",
+  "steps": [
+    {
+      "action": "assert",
+      "selector": {
+        "text": "Total registos: 1"
+      }
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "class": "android.widget.EditText"
+      }
+    },
+    {
+      "action": "scan",
+      "value": "99",
+      "suffix": ""
+    },
+    {
+      "action": "key",
+      "value": "BACK"
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "text": "OK"
+      }
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "class": "android.view.ViewGroup",
+        "bounds": "[645,262][705,328]"
+      }
+    },
+    {
+      "action": "scan",
+      "value": "0001234567890",
+      "suffix": ""
+    },
+    {
+      "action": "key",
+      "value": "BACK"
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "text": "OK"
+      }
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "class": "android.view.ViewGroup",
+        "bounds": "[645,262][705,328]"
+      }
+    },
+    {
+      "action": "scan",
+      "value": "3",
+      "suffix": ""
+    },
+    {
+      "action": "key",
+      "value": "BACK"
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "text": "OK"
+      }
+    },
+    {
+      "action": "tap",
+      "selector": {
+        "class": "android.view.ViewGroup",
+        "bounds": "[645,262][705,328]"
+      }
+    },
+    {
+      "action": "assert",
+      "selector": {
+        "text": "Total registos: 2"
+      }
+    }
+  ]
+}
